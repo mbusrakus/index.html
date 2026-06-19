@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f9a8d4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Tracker" />
+  <title>Tracker</title>
+  <style>
+    :root{
+      --bg:#fff7fb; --card:rgba(255,255,255,.9); --text:#2b2230; --muted:#7c6f83;
+      --border:rgba(91,70,105,.11); --pink:#f9a8d4; --blue:#93c5fd; --yellow:#fde68a;
+      --pinkSoft:#fce7f3; --blueSoft:#dbeafe; --danger:#e11d48; --dangerSoft:#ffe4e6;
+      --shadow:0 16px 40px rgba(91,70,105,.11); --safe:env(safe-area-inset-bottom,0px);
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent} body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:radial-gradient(circle at 15% 0%,rgba(249,168,212,.35),transparent 34%),radial-gradient(circle at 100% 12%,rgba(147,197,253,.28),transparent 34%),radial-gradient(circle at 40% 110%,rgba(253,230,138,.32),transparent 40%),linear-gradient(180deg,#fffaff 0%,var(--bg) 100%)}
+    button,input{font:inherit}.app{width:min(980px,100%);margin:0 auto;padding:18px 16px calc(28px + var(--safe))}.hero{position:relative;overflow:hidden;border-radius:30px;padding:26px 22px;color:#3b2b45;background:linear-gradient(135deg,#f9a8d4 0%,#93c5fd 58%,#fde68a 100%);box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:220px;height:220px;right:-70px;top:-80px;border-radius:999px;background:rgba(255,255,255,.28)}
+    .heroTop{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;position:relative;z-index:1}.hero h1{margin:0;font-size:clamp(34px,8vw,50px);line-height:1;letter-spacing:-.05em}.hero p{margin:10px 0 0;color:rgba(59,43,69,.78);line-height:1.45;font-size:14px;max-width:560px;font-weight:650}.todayPill{flex:0 0 auto;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.34);backdrop-filter:blur(10px);border-radius:999px;padding:9px 12px;font-weight:900;font-size:13px;white-space:nowrap}.motivation{margin-top:18px;position:relative;z-index:1;background:rgba(255,255,255,.34);border:1px solid rgba(255,255,255,.48);border-radius:18px;padding:13px 14px;line-height:1.42;font-weight:800}
+    .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:16px 0}.stat{background:var(--card);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);padding:16px 14px;min-height:96px}.statLabel{color:var(--muted);font-size:12px;font-weight:800;line-height:1.25;min-height:30px}.statValue{margin-top:10px;font-size:27px;line-height:1;letter-spacing:-.03em;font-weight:950;background:linear-gradient(135deg,#db2777,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:30px;box-shadow:var(--shadow);padding:16px;margin-top:16px;backdrop-filter:blur(12px)}.calHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.monthTitle{text-align:center}.monthTitle strong{display:block;font-size:22px;letter-spacing:-.02em}.monthTitle span{color:var(--muted);font-size:13px;font-weight:750}.nav,.btn,.fileLabel{border:0;cursor:pointer;border-radius:16px;font-weight:900;transition:transform .16s ease,box-shadow .16s ease,background .16s ease}.nav{width:46px;height:46px;background:#fff1f7;color:#7c2d55;font-size:24px;box-shadow:inset 0 0 0 1px rgba(124,45,85,.1)}.nav:active,.btn:active,.fileLabel:active,.day:active{transform:scale(.97)}
+    .weekdays,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.weekday{text-align:center;color:var(--muted);font-size:12px;font-weight:900;padding:6px 0}.day{position:relative;aspect-ratio:1/1;min-height:42px;border:1px solid var(--border);background:#fff;border-radius:18px;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--text);transition:transform .15s ease,background .18s ease,border-color .18s ease,color .18s ease;user-select:none}.day.empty{border:0;background:transparent;pointer-events:none}.day.future{color:#bbb0c2;background:#faf7fb}.day.today{border:2px solid var(--pink);box-shadow:0 0 0 4px rgba(249,168,212,.23)}.day.done{background:linear-gradient(135deg,#f9a8d4,#93c5fd 62%,#fde68a);border-color:transparent;color:#3b2b45;transform:translateY(-1px)}.day.done:after{content:"✓";position:absolute;right:7px;bottom:4px;font-size:12px;font-weight:950;opacity:.95}.hint{margin:14px 2px 2px;color:var(--muted);font-size:13px;line-height:1.45}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.btn,.fileLabel{min-height:46px;padding:12px 13px;text-align:center}.primary,.fileLabel{background:linear-gradient(135deg,#f9a8d4,#93c5fd);color:#3b2b45;box-shadow:0 10px 20px rgba(249,168,212,.28)}.ghost{background:#fff1f7;color:#7c2d55}.danger{background:var(--dangerSoft);color:#9f1239}#csvInput{display:none}.toast{position:fixed;left:50%;bottom:calc(18px + var(--safe));transform:translateX(-50%) translateY(30px);opacity:0;color:white;background:rgba(43,34,48,.92);border-radius:999px;padding:12px 16px;font-weight:850;font-size:13px;pointer-events:none;transition:opacity .22s ease,transform .22s ease;z-index:10;width:max-content;max-width:calc(100vw - 32px);text-align:center}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    @media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}.stat:last-child{grid-column:span 2}}@media(max-width:520px){.app{padding:12px 10px calc(22px + var(--safe))}.hero{padding:22px 18px}.heroTop{flex-direction:column}.stats{gap:9px}.stat{padding:14px 12px;min-height:88px}.statValue{font-size:24px}.card{padding:13px;border-radius:24px}.day{border-radius:14px;min-height:39px;font-size:14px}.weekdays,.days{gap:5px}.actions{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div class="heroTop"><div><h1>Tracker</h1><p>Tamamladığın günlere dokun. Seri durumunu ve aylık ilerlemeni tek ekranda takip et.</p></div><div class="todayPill" id="todayPill">Bugün</div></div>
+      <div class="motivation" id="motivation">Başlamak için bugüne dokun.</div>
+    </section>
+    <section class="stats">
+      <div class="stat"><div class="statLabel">Toplam Tamamlanan Gün</div><div class="statValue" id="totalDays">0</div></div>
+      <div class="stat"><div class="statLabel">Mevcut Seri</div><div class="statValue" id="currentStreak">0</div></div>
+      <div class="stat"><div class="statLabel">En Uzun Seri</div><div class="statValue" id="longestStreak">0</div></div>
+      <div class="stat"><div class="statLabel">Bu Ay Başarı Oranı</div><div class="statValue" id="monthRate">0%</div></div>
+      <div class="stat"><div class="statLabel">Bu Ay İşaretlenen</div><div class="statValue" id="monthCompleted">0</div></div>
+    </section>
+    <section class="card">
+      <div class="calHead"><button class="nav" id="prevMonth" aria-label="Önceki ay">‹</button><div class="monthTitle"><strong id="monthName">Ay</strong><span id="monthSub">Takvim</span></div><button class="nav" id="nextMonth" aria-label="Sonraki ay">›</button></div>
+      <div class="weekdays" id="weekdays"></div><div class="days" id="days"></div>
+      <p class="hint">İpucu: Bir güne dokunarak o günü tamamlandı olarak işaretleyebilirsin. Tekrar dokunursan işaret kaldırılır. Kayıtların bu cihazdaki tarayıcıda saklanır.</p>
+    </section>
+    <section class="card"><div class="actions"><button class="btn ghost" id="goToday">Bugüne Git</button><button class="btn primary" id="exportCsv">CSV Dışa Aktar</button><label class="fileLabel" for="csvInput">CSV İçe Aktar</label><input id="csvInput" type="file" accept=".csv,text/csv"/><button class="btn danger" id="resetData">Verileri Sıfırla</button></div></section>
+  </main><div class="toast" id="toast"></div>
+<script>
+const STORAGE_KEY='tracker.completedDates.v1';
+const monthNames=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const dayNames=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+let completedDates=loadCompletedDates();let visibleDate=new Date();visibleDate=new Date(visibleDate.getFullYear(),visibleDate.getMonth(),1);const $=id=>document.getElementById(id);
+document.addEventListener('DOMContentLoaded',()=>{renderWeekdays();bindEvents();updateTodayPill();renderAll()});
+function bindEvents(){$('prevMonth').addEventListener('click',()=>changeMonth(-1));$('nextMonth').addEventListener('click',()=>changeMonth(1));$('goToday').addEventListener('click',goToToday);$('exportCsv').addEventListener('click',exportCsv);$('csvInput').addEventListener('change',importCsv);$('resetData').addEventListener('click',resetData)}
+function loadCompletedDates(){try{const raw=localStorage.getItem(STORAGE_KEY);const arr=raw?JSON.parse(raw):[];return new Set(Array.isArray(arr)?arr.filter(isIsoDate):[])}catch{return new Set()}}
+function saveCompletedDates(){localStorage.setItem(STORAGE_KEY,JSON.stringify(Array.from(completedDates).sort()))}
+function renderWeekdays(){$('weekdays').innerHTML=dayNames.map(d=>`<div class="weekday">${d}</div>`).join('')}
+function renderAll(){renderCalendar();renderStats()}
+function renderCalendar(){const year=visibleDate.getFullYear(),month=visibleDate.getMonth(),todayIso=toIsoDate(new Date());$('monthName').textContent=`${monthNames[month]} ${year}`;$('monthSub').textContent=`${monthNames[month]} ayındaki ilerlemen`;const first=new Date(year,month,1),daysInMonth=new Date(year,month+1,0).getDate(),startOffset=(first.getDay()+6)%7;const cells=[];for(let i=0;i<startOffset;i++)cells.push('<div class="day empty"></div>');for(let day=1;day<=daysInMonth;day++){const iso=toIsoDate(new Date(year,month,day));const cls=['day'];if(completedDates.has(iso))cls.push('done');if(iso===todayIso)cls.push('today');if(iso>todayIso)cls.push('future');cells.push(`<button class="${cls.join(' ')}" data-date="${iso}" aria-label="${iso} tarihini işaretle">${day}</button>`)}$('days').innerHTML=cells.join('');document.querySelectorAll('.day[data-date]').forEach(btn=>btn.addEventListener('click',()=>toggleDate(btn.dataset.date)))}
+function toggleDate(iso){if(completedDates.has(iso)){completedDates.delete(iso);showToast('Gün işareti kaldırıldı')}else{completedDates.add(iso);showToast('Harika! Gün tamamlandı')}saveCompletedDates();renderAll()}
+function changeMonth(delta){visibleDate=new Date(visibleDate.getFullYear(),visibleDate.getMonth()+delta,1);renderAll()}
+function goToToday(){const t=new Date();visibleDate=new Date(t.getFullYear(),t.getMonth(),1);renderAll();showToast('Bugünün ayına dönüldü')}
+function renderStats(){const current=calculateCurrentStreak(),longest=calculateLongestStreak(),monthly=calculateMonthlyStats(visibleDate.getFullYear(),visibleDate.getMonth());$('totalDays').textContent=completedDates.size;$('currentStreak').textContent=current;$('longestStreak').textContent=longest;$('monthRate').textContent=`${monthly.rate}%`;$('monthCompleted').textContent=monthly.completed;$('motivation').textContent=getMotivation(current)}
+function calculateCurrentStreak(){let cursor=startOfDay(new Date());if(!completedDates.has(toIsoDate(cursor)))cursor=addDays(cursor,-1);let streak=0;while(completedDates.has(toIsoDate(cursor))){streak++;cursor=addDays(cursor,-1)}return streak}
+function calculateLongestStreak(){const dates=Array.from(completedDates).filter(isIsoDate).sort();if(!dates.length)return 0;let longest=1,current=1;for(let i=1;i<dates.length;i++){const diff=Math.round((parseIsoDate(dates[i])-parseIsoDate(dates[i-1]))/86400000);if(diff===1)current++;else if(diff>1)current=1;longest=Math.max(longest,current)}return longest}
+function calculateMonthlyStats(year,month){const daysInMonth=new Date(year,month+1,0).getDate(),todayIso=toIsoDate(new Date());let trackable=0,completed=0;for(let d=1;d<=daysInMonth;d++){const iso=toIsoDate(new Date(year,month,d));if(iso<=todayIso){trackable++;if(completedDates.has(iso))completed++}}return{completed,rate:trackable?Math.round(completed/trackable*100):0}}
+function getMotivation(streak){if(streak===0)return'Bugün başla — tek iyi gün bile serinin başlangıcı olabilir.';if(streak<=3)return'Harika başlangıç, devam et!';if(streak<=7)return'Momentum oluşuyor. Aynı çizgide kal!';return'Mükemmel istikrar! Kendine kanıtlıyorsun.'}
+function exportCsv(){const rows=['date'].concat(Array.from(completedDates).sort());const blob=new Blob([rows.join('\n')],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`tracker-${toIsoDate(new Date())}.csv`;document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);showToast('CSV dışa aktarıldı')}
+function importCsv(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=ev=>{const imported=String(ev.target.result||'').split(/[\n\r,;\t ]+/).map(x=>x.trim()).filter(isIsoDate);imported.forEach(d=>completedDates.add(d));saveCompletedDates();renderAll();e.target.value='';showToast(`${imported.length} tarih içe aktarıldı`)};reader.readAsText(file,'utf-8')}
+function resetData(){if(!confirm('Tüm kayıtları silmek istediğine emin misin? Bu işlem geri alınamaz.'))return;completedDates.clear();saveCompletedDates();renderAll();showToast('Tüm veriler sıfırlandı')}
+function updateTodayPill(){const t=new Date();$('todayPill').textContent=`Bugün • ${t.getDate()} ${monthNames[t.getMonth()]}`}
+function showToast(msg){const toast=$('toast');toast.textContent=msg;toast.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.remove('show'),1800)}
+function toIsoDate(date){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,'0'),d=String(date.getDate()).padStart(2,'0');return`${y}-${m}-${d}`}
+function parseIsoDate(iso){const [y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d)}
+function isIsoDate(v){return/^\d{4}-\d{2}-\d{2}$/.test(String(v||'').trim())}function startOfDay(date){return new Date(date.getFullYear(),date.getMonth(),date.getDate())}function addDays(date,days){return new Date(date.getFullYear(),date.getMonth(),date.getDate()+days)}
+</script>
+</body>
+</html>
